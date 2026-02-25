@@ -1,53 +1,256 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Walentynka ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <title>Dla Łucji • Walentynki 2026</title>
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Shadows+Into+Light&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.16/typed.umd.js"></script>
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="decoration decoration-left">♥</div>
-        <div class="decoration decoration-right">♥</div>
-        
-        <div class="heart-icon">♥</div>
-        
-        <div class="names-container">
-            <span class="name" id="name1">Sebastian</span>
-            <span class="and-text"> <b>I</b></span>
-            <span class="name" id="name2">Łucja</span>
+    <div class="loading" id="loading">
+        <canvas class="loading-heart" id="loading-canvas" width="80" height="80"></canvas>
+        <div class="loading-text">Ładowanie dla Łucji...</div>
+        <div class="loading-bar">
+            <div class="loading-fill" id="loading-fill"></div>
         </div>
-        
-        <div class="timer-label">Razem przez</div>
-        
-        <div class="timer">
-            <div class="timer-block">
-                <span class="timer-number" id="years">0</span>
-                <span class="timer-label-text">Lat</span>
-            </div>
-            <div class="timer-block">
-                <span class="timer-number" id="months">0</span>
-                <span class="timer-label-text">Miesięcy</span>
-            </div>
-            <div class="timer-block">
-                <span class="timer-number" id="days">0</span>
-                <span class="timer-label-text">Dni</span>
-            </div>
-            <div class="timer-block">
-                <span class="timer-number" id="hours">0</span>
-                <span class="timer-label-text">Godzin</span>
-            </div>
-        </div>
-        <!--
-        <div class="message">
-            Every moment with you is a treasure ♥
-        </div> -->
     </div>
 
-    
+    <div id="progress-bar"></div>
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+    <div class="bg-gradient"></div>
+    <canvas id="hearts-canvas"></canvas>
 
+    <nav id="nav">
+        <div class="logo">Łucja ❤</div>
+        <ul class="nav-menu">
+            <li><a href="#hero">Start</a></li>
+            <li><a href="#letter">List</a></li>
+            <li><a href="#reasons">Powody</a></li>
+            <li><a href="#timeline">Historia</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <div class="container hero">
+            <h1 class="hero-title">Dla Łucji</h1>
+            <p class="hero-subtitle">Z całego serca, na Walentynki 2026</p>
+            <div class="hero-typed">
+                <span id="typed"></span>
+            </div>
+            <a href="#letter" class="cta">Przeczytaj list</a>
+        </div>
+        <div class="scroll-hint" id="scroll-hint">
+            <span class="scroll-text">Przewiń</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <section id="letter">
+        <div class="container">
+            <div class="glass letter">
+                <p>Łucjo,</p>
+                <p>piszę do Ciebie tak, jak się stawia na parapecie szklankę z wodą na noc -<br>
+                bez wielkich deklaracji, a jednak z myślą, że rano ktoś po nią sięgnie<br>
+                i poczuje, że był tu ktoś drugi, uważny, cichy, obecny.</p>
+                
+                <p>Nie chcę Cię zasypywać słowami,<br>
+                bo wiem, że słowa potrafią być hałasem.<br>
+                Wolę, żeby były jak dotyk ciepłego swetra w chłodny dzień -<br>
+                niby nic, a jednak człowiek nagle oddycha łatwiej.</p>
+                
+                <p>Zdarza mi się łapać Twoje imię w głowie<br>
+                jak refren, który wraca nieproszony,<br>
+                i nie irytuje, tylko porządkuje świat.<br>
+                Łucja - miękkie, jasne,<br>
+                jakby ktoś otworzył okno w pokoju, w którym długo stało powietrze.</p>
+                
+                <p>Myślę o Tobie nie w tych chwilach, które łatwo opisać,<br>
+                tylko w tych najzwyklejszych:<br>
+                gdy w sklepie wybieram herbatę i nagle zastanawiam się,<br>
+                czy wolisz bardziej cytrus, czy coś z dymem i spokojem,<br>
+                gdy ktoś mówi zdanie i ja od razu wiem, jak byś na nie spojrzała,<br>
+                tym swoim spojrzeniem - co nie ocenia, tylko rozumie.</p>
+                
+                <p>Chciałbym umieć dać Ci to, co rzadkie, a proste:<br>
+                poczucie, że nie musisz nic udowadniać,<br>
+                że możesz mieć gorszy dzień i nadal będziesz dla mnie piękna,<br>
+                że cisza nie będzie niezręczna,<br>
+                bo będzie należała do nas, jak wspólna ławka w parku,<br>
+                na której nie trzeba się spieszyć.</p>
+                
+                <p>Jeżeli romantyzm ma dla mnie sens,<br>
+                to nie w świecach i nie w scenariuszach,<br>
+                tylko w tej drobnej konsekwencji:<br>
+                w pamiętaniu Twoich drobiazgów,<br>
+                w uczeniu się Twojego świata bez narzucania swojego,<br>
+                w tym, żeby przy Tobie być delikatnym nie tylko od święta,<br>
+                ale w poniedziałek, kiedy nic się nie dzieje -<br>
+                a właśnie wtedy dzieje się najwięcej.</p>
+                
+                <p>Nie obiecuję Ci fajerwerków.<br>
+                Obiecuję ogień, który da się utrzymać.<br>
+                Obiecuję cierpliwość i uważność,<br>
+                i to, że kiedy powiesz "stop" - zatrzymam się bez żalu,<br>
+                bo Twoje granice są dla mnie formą ciepła, nie przeszkodą.</p>
+                
+                <p>A jeśli kiedyś zechcesz,<br>
+                napiszę Ci wiersz nie po to, żeby Cię olśnić,<br>
+                tylko żeby miał w dłoniach coś mojego -<br>
+                kawałek myśli, która wybrała właśnie Ciebie,<br>
+                i nie umiała udawać, że to przypadek.</p>
+                
+                <p>Na razie zostawiam Ci ten list<br>
+                jak małą, ciepłą rzecz w kieszeni płaszcza:<br>
+                żebyś mogła sięgnąć, gdy zawieje,<br>
+                i przypomnieć sobie, że gdzieś jest ktoś,<br>
+                kto myśli o Tobie poważnie,<br>
+                ale bez ciężaru - bardziej jak o domu, niż o zadaniu.</p>
+                
+                <p>Dobranoc, Łucjo.<br>
+                I jeśli jutro świat będzie głośny,<br>
+                pomyśl przez chwilę o ciszy, którą mógłbym Ci dać.</p>
+                
+                <div class="letter-signature">— Twój na zawsze</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="heart">
+        <div class="container heart-section">
+            <div class="glass">
+                <canvas id="pixel-heart" width="400" height="400"></canvas>
+                <div class="heart-counter" id="counter">0 ❤</div>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.875rem;">
+                    Kliknij serce, aby pokazać swoją miłość
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reasons">
+        <div class="container">
+            <h2 class="section-title">Dlaczego właśnie Ty</h2>
+            <div class="reasons-grid">
+                <div class="reason">
+                    <div class="reason-num">01</div>
+                    <p class="reason-text">Twój sposób patrzenia na świat - pełen zrozumienia, bez osądzania, jakbyś zawsze wiedziała, że za każdym gestem kryje się cała historia.</p>
+                </div>
+                <div class="reason">
+                    <div class="reason-num">02</div>
+                    <p class="reason-text">To, jak potrafisz być obecna w ciszy. Nie każda cisza jest dobra, ale Twoja zawsze wydaje się ciepła i pełna znaczenia.</p>
+                </div>
+                <div class="reason">
+                    <div class="reason-num">03</div>
+                    <p class="reason-text">Twój śmiech - nie ten wymuszony, towarzyski, tylko ten prawdziwy, który sprawia, że przez chwilę świat jest lżejszy.</p>
+                </div>
+                <div class="reason">
+                    <div class="reason-num">04</div>
+                    <p class="reason-text">Sposób, w jaki traktujesz małe rzeczy - jakby miały znaczenie. Herbata, książka, moment ciszy - wszystko ma swoją wagę.</p>
+                </div>
+                <div class="reason">
+                    <div class="reason-num">05</div>
+                    <p class="reason-text">Twoja szczerość, która nie boli. Potrafisz powiedzieć prawdę tak, że czuje się jak dar, nie wyrok.</p>
+                </div>
+                <div class="reason">
+                    <div class="reason-num">06</div>
+                    <p class="reason-text">To, że nie próbujesz być kimś innym. W świecie pełnym masek, Ty po prostu jesteś - i to w zupełności wystarcza.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Nasza Historia</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Początek</div>
+                        <div class="timeline-title">Pierwsze Spotkanie</div>
+                        <p class="timeline-desc">
+                            Czasami jedno spojrzenie, jeden uśmiech, jedno "cześć" wystarcza, żeby świat się odwrócił do góry nogami. 
+                            Pamiętam ten moment, gdy Twoje imię przestało być tylko dźwiękiem, a stało się czymś, co chcę powtarzać. 
+                            To było jak pierwszy oddech po długim nurkowaniu - nagle wszystko nabrało sensu.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Pierwsze Rozmowy</div>
+                        <div class="timeline-title">Odkrywanie Siebie</div>
+                        <p class="timeline-desc">
+                            Każda rozmowa z Tobą to jak zdejmowanie kolejnych warstw z malowidła - im więcej odkrywam, tym bardziej 
+                            jestem zafascynowany. Twoje myśli, sposób w jaki widzisz świat, drobne szczegóły, które inni pomijają. 
+                            Zacząłem zauważać wzorce w tym, co mówisz, jak reagujesz, co Cię śmieszy. I każdy z nich sprawia, że 
+                            chcę poznać Cię jeszcze lepiej.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Teraz</div>
+                        <div class="timeline-title">Walentynki 2026</div>
+                        <p class="timeline-desc">
+                            Ten list, ta strona, to wszystko - to mój sposób na powiedzenie Ci, że nie jesteś przypadkowa. 
+                            Że myślę o Tobie w te zwykłe wtorki, gdy robię kawę, że Twoje imię pojawia się w mojej głowie bez 
+                            zapowiedzi, jak ulubiona piosenka. To początek czegoś, co może być piękne - jeśli Ty też tego chcesz.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Przyszłość</div>
+                        <div class="timeline-title">Co Przyniesie Jutro</div>
+                        <p class="timeline-desc">
+                            To miejsce czeka na naszą wspólną historię. Bez pośpiechu, bez presji - po prostu naturalnie, 
+                            jak wszystko, co ma prawdziwy sens. Może będziemy chodzić na długie spacery, rozmawiać do późna w nocy, 
+                            może będziemy milczeć razem, słuchając deszczu. Może to będzie coś zupełnie innego - czegoś, czego 
+                            jeszcze nie potrafimy sobie wyobrazić. I to jest piękne.
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Miejsca dla Wspomnień</h2>
+            <div class="gallery">
+                <div class="gallery-item">💭</div>
+                <div class="gallery-item">🌙</div>
+                <div class="gallery-item">☕</div>
+                <div class="gallery-item">📚</div>
+                <div class="gallery-item">🎵</div>
+                <div class="gallery-item">🌸</div>
+                <div class="gallery-item">✨</div>
+                <div class="gallery-item">🌅</div>
+            </div>
+        </div>
+    </section>
     <script src="skrypty.js"></script>
+    
 </body>
 </html>
